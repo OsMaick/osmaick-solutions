@@ -39,6 +39,7 @@
           @for (technology of featured.technologies; track technology) { <span>{{ technology }}</span> }
         </div>
         <div class="card-actions">
+          <a class="demo-link" [href]="featured.demo" target="_blank" rel="noopener noreferrer">Probar demo ↗</a>
           <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: featured.id }">Ver proyecto</a>
           <a class="repository-link" [href]="featured.repository" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
@@ -56,6 +57,7 @@
             @for (technology of project.technologies; track technology) { <span>{{ technology }}</span> }
           </div>
           <div class="card-actions">
+            <a class="demo-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">Probar demo ↗</a>
             <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: project.id }">Ver proyecto</a>
             <a class="repository-link" [href]="project.repository" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>

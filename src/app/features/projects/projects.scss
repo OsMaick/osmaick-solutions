@@ -219,3 +219,7 @@ a:focus-visible { outline: 3px solid #3984d6; outline-offset: 4px; }
 .demo-card app-project-visual { align-self: stretch; }
 .demo-card .card-actions { margin-top: auto; padding-top: 18px; }
 .project-link:hover { background: #3984d6; }
+
+.card-actions { flex-wrap: wrap; }
+.demo-link { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border-radius: 9px; background: linear-gradient(110deg, #8bddf0, #e9a6d0); color: #172554; font-size: 14px; font-weight: 700; }
+.demo-link:hover { background: #8bddf0; }

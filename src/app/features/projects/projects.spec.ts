@@ -21,6 +21,7 @@ describe('Projects', () => {
     for (const project of portfolioProjects) {
       expect(page.textContent).toContain(project.title);
       expect(page.querySelector('a[href="' + project.repository + '"]')).toBeTruthy();
+      expect(page.querySelector('a[href="' + project.demo + '"]')).toBeTruthy();
     }
   });
 
@@ -32,6 +33,7 @@ describe('Projects', () => {
       const page = harness.routeNativeElement!;
       expect(page.querySelector('app-project-detail h1')?.textContent?.trim()).toBe(project.title);
       expect(page.querySelector('app-project-detail a[href="' + project.repository + '"]')).toBeTruthy();
+      expect(page.querySelector('app-project-detail a[href="' + project.demo + '"]')).toBeTruthy();
     }
   });
 });

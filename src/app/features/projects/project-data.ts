@@ -10,6 +10,7 @@ export interface PortfolioProject {
   information: { label: string; value: string }[];
   features: string[];
   repository: string;
+  demo: string;
 }
 
 export const portfolioProjects: readonly PortfolioProject[] = [
@@ -27,6 +28,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     features: ['Catálogo con búsqueda y edición de productos.', 'Registro de movimientos con historial de entradas y salidas.', 'Indicadores de existencias y alertas de reposición.'],
     repository: 'https://github.com/OsMaick/stock-control',
+    demo: 'https://osmaick.github.io/stock-control/',
   },
   {
     id: 'catalog-api',
@@ -42,6 +44,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     features: ['Operaciones de catálogo con validación de datos.', 'Listado paginado y filtros por categoría en la API.', 'Documentación interactiva de los servicios.'],
     repository: 'https://github.com/OsMaick/api-rest-demo',
+    demo: 'https://osmaick.github.io/api-rest-demo/',
   },
   {
     id: 'business-dashboard',
@@ -57,5 +60,6 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     features: ['Indicadores de ingresos, pedidos y ticket medio.', 'Gráficos por mes y distribución por categoría.', 'Filtros por periodo y categoría con datos de demostración.'],
     repository: 'https://github.com/OsMaick/business-dashboard',
+    demo: 'https://osmaick.github.io/business-dashboard/',
   },
 ];
