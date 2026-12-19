@@ -1,0 +1,65 @@
+@if (selectedProject() === 'stockcontrol') {
+  <app-project-detail />
+} @else {
+<section class="projects-hero">
+  <div class="projects-container hero-layout">
+    <div class="hero-copy">
+      <span class="hero-label">PORTAFOLIO</span>
+      <h1><span class="desktop-title">Ideas convertidas <em>en proyectos.</em></span><span class="mobile-title">Proyectos <em>que construyen</em> soluciones.</span></h1>
+      <p class="desktop-title">Una muestra de soluciones, aprendizaje y desarrollo aplicados a desafíos tecnológicos y de negocio.</p>
+      <p class="mobile-title">Ideas aplicadas a productos y experiencias digitales con enfoque funcional.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-chart">
+        <i></i><i></i><i></i>
+        <div class="hero-bars"><b></b><b></b><b></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="projects-container">
+    <header class="portfolio-intro">
+      <span class="section-label desktop-title">TRABAJO Y EXPERIMENTACIÓN</span>
+      <span class="section-label mobile-title">TRABAJO Y DEMOSTRACIONES</span>
+      <h2>Proyectos destacados</h2>
+      <p class="desktop-title">Cada proyecto representa una oportunidad para resolver problemas mediante tecnología.</p>
+      <p class="mobile-title">Una muestra de desarrollo y exploración tecnológica.</p>
+    </header>
+
+    <article class="featured">
+      <app-project-visual kind="stock" />
+      <div class="featured-copy">
+        <span class="project-label">PROYECTO DESARROLLADO</span>
+        <h3>StockControl</h3>
+        <p>Sistema de gestión de inventario desarrollado con Laravel y MySQL.</p>
+        <strong>Tecnologías</strong>
+        <div class="tech-tags"><span>Laravel</span><span>MySQL</span><span>PHP</span></div>
+        <small>Proyecto propio de portafolio.</small>
+        <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: 'stockcontrol' }">Ver proyecto</a>
+      </div>
+    </article>
+
+    <div class="demo-grid">
+      @for (demo of demos; track demo.title) {
+        <article class="demo-card">
+          <app-project-visual [kind]="demo.visual" />
+          <span class="project-label" [class.pink-label]="$index === 1">{{ demo.label }}</span>
+          <h3>{{ demo.title }}</h3>
+          <p>{{ demo.detail }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="contact-banner">
+      <div>
+        <span>CONSTRUYAMOS ALGO</span>
+        <h2>Tu próximo proyecto puede <em>comenzar aquí.</em></h2>
+      </div>
+      <a class="gradient-button" routerLink="/contact">Hablemos</a>
+    </div>
+  </div>
+</section>
+
+}

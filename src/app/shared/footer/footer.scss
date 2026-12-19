@@ -1,0 +1,15 @@
+:host { display: block; }
+.footer { padding: 18px 0; background: #fff; color: #64748b; font-size: 13px; }
+.footer__container {
+  display: flex;
+  width: min(1240px, 90%);
+  margin: 0 auto;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+a { color: #172554; font-weight: 700; }
+a:focus-visible { outline: 3px solid #3984d6; outline-offset: 4px; }
+@media (max-width: 768px) {
+  .footer__container { width: auto; margin: 0 26px; }
+}

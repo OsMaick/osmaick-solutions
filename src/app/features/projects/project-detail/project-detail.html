@@ -1,0 +1,62 @@
+<section class="detail-hero">
+  <div class="detail-container hero-layout">
+    <div>
+      <a class="breadcrumb" routerLink="/projects">PROYECTOS / STOCKCONTROL</a>
+      <span class="badge">PROYECTO PROPIO</span>
+      <h1>StockControl</h1>
+      <h2>Sistema de gestión de inventario</h2>
+      <p>Una solución de desarrollo con Laravel y MySQL para organizar y gestionar información de inventario.</p>
+      <button type="button" class="gradient-button" (click)="toolsSection.scrollIntoView({ behavior: 'smooth' })">Tecnologías usadas</button>
+    </div>
+    <app-project-visual kind="stock" />
+  </div>
+</section>
+
+<section class="description">
+  <div class="detail-container description-layout">
+    <div>
+      <span class="section-label">01 / DESCRIPCIÓN</span>
+      <h2>Una herramienta para organizar la gestión de inventario.</h2>
+      <p>StockControl es un proyecto de portafolio orientado a la gestión de inventario. Su implementación utiliza Laravel como framework de desarrollo y MySQL como base de datos. El proyecto forma parte del portafolio técnico de OsMaick Solutions.</p>
+    </div>
+    <aside class="information">
+      <span class="section-label">INFORMACIÓN DEL PROYECTO</span>
+      <dl>
+        <div><dt>Tipo</dt><dd>Proyecto propio</dd></div>
+        <div><dt>Backend</dt><dd>Laravel / PHP</dd></div>
+        <div><dt>Base de datos</dt><dd>MySQL</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="detail-container">
+    <span class="section-label">02 / ENFOQUE DE DESARROLLO</span>
+    <h2>Construir con una visión funcional y técnica.</h2>
+    <div class="approach-grid">
+      @for (step of approach; track step.title) {
+        <article><span>0{{ $index + 1 }}</span><h3>{{ step.title }}</h3><p>{{ step.detail }}</p></article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="tools" #toolsSection>
+  <div class="detail-container">
+    <span class="section-label">03 / TECNOLOGÍAS</span>
+    <h2>Herramientas utilizadas</h2>
+    <p>Tecnologías principales identificadas para el proyecto.</p>
+    <div class="tools-grid">
+      @for (tool of tools; track tool.title) {
+        <article><span>{{ tool.mark }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.detail }}</p></div></article>
+      }
+    </div>
+    <div class="contact-banner">
+      <div><h2>¿Quieres conocer más sobre mis proyectos?</h2><p>Conversemos sobre tus necesidades.</p></div>
+      <a class="gradient-button" routerLink="/contact">Contactar</a>
+    </div>
+    <a class="back-link" routerLink="/projects">← Volver a proyectos</a>
+  </div>
+</section>
+

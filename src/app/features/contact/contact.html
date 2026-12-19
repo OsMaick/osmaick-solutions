@@ -1,0 +1,97 @@
+<section class="contact-hero">
+  <div class="contact-container hero-layout">
+    <div>
+      <span class="hero-label">CONTACTO</span>
+      <h1>
+        <span class="desktop-copy">Hablemos de tu <em>próxima idea.</em></span>
+        <span class="mobile-copy">Hablemos de <em>tu próximo</em> proyecto.</span>
+      </h1>
+      <p class="desktop-copy">Cuéntame qué necesitas y exploremos juntos cómo convertirlo en una solución tecnológica.</p>
+      <p class="mobile-copy">Estoy abierto a nuevas oportunidades, colaboraciones y desafíos tecnológicos.</p>
+    </div>
+    <div class="hero-rings" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="contact-content">
+  <div class="contact-container">
+    <div class="contact-layout">
+      <section class="channels">
+        <span class="section-label desktop-copy">ESTOY PARA ESCUCHARTE</span>
+        <span class="section-label mobile-copy">CONECTEMOS</span>
+        <h2 class="desktop-copy">Conectemos</h2>
+        <h2 class="mobile-copy">¿Cómo podemos hablar?</h2>
+        <p class="desktop-copy">¿Tienes un proyecto, una propuesta laboral o una consulta? Puedes escribirme a través de los siguientes canales.</p>
+        <p class="mobile-copy">Elige el canal que prefieras para ponerte en contacto.</p>
+        <div class="channel-list">
+          <a class="channel-card" [href]="'mailto:' + email">
+            <span class="channel-icon" aria-hidden="true">&#64;</span>
+            <span><small>CORREO ELECTRÓNICO</small><strong>{{ email }}</strong><span class="channel-detail">Canal de contacto directo</span></span>
+          </a>
+          <a class="channel-card" href="https://www.linkedin.com/in/michael-vera-l/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon cyan" aria-hidden="true">in</span>
+            <span><small>LINKEDIN</small><strong class="desktop-copy">linkedin.com/in/michael-vera-l/</strong><strong class="mobile-copy">Michael Vera</strong><span class="channel-detail">Perfil profesional</span></span>
+          </a>
+          <div class="channel-card desktop-brand">
+            <span class="channel-icon pink" aria-hidden="true">OS</span>
+            <span><small>MARCA PROFESIONAL</small><strong>OsMaick Solutions</strong><span class="channel-detail">Ideas que se convierten en soluciones.</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="message-card" #messageForm>
+        <h2>Envíame un mensaje</h2>
+        <p>Completa los campos y cuéntame un poco sobre tu idea.</p>
+        <form [formGroup]="form" (ngSubmit)="sendMessage()" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="contact-name">Nombre</label>
+              <input id="contact-name" formControlName="name" autocomplete="name" placeholder="Tu nombre" [attr.aria-invalid]="submitted() && form.controls.name.invalid" />
+              @if (submitted() && form.controls.name.invalid) { <small class="error">Escribe tu nombre.</small> }
+            </div>
+            <div class="field">
+              <label for="contact-email">Correo electrónico</label>
+              <input id="contact-email" type="email" formControlName="email" autocomplete="email" placeholder="tu&#64;email.com" [attr.aria-invalid]="submitted() && form.controls.email.invalid" />
+              @if (submitted() && form.controls.email.invalid) { <small class="error">Escribe un correo válido.</small> }
+            </div>
+          </div>
+          <div class="field">
+            <label for="contact-reason">Motivo de contacto</label>
+            <select id="contact-reason" formControlName="reason" [attr.aria-invalid]="submitted() && form.controls.reason.invalid">
+              <option value="">Selecciona una opción</option>
+              <option value="Proyecto">Proyecto</option>
+              <option value="Propuesta laboral">Propuesta laboral</option>
+              <option value="Colaboración">Colaboración</option>
+              <option value="Consulta">Consulta</option>
+              <option value="Otro">Otro</option>
+            </select>
+            @if (submitted() && form.controls.reason.invalid) { <small class="error">Selecciona un motivo.</small> }
+          </div>
+          <div class="field">
+            <label for="contact-message">Mensaje</label>
+            <textarea id="contact-message" formControlName="message" rows="5" placeholder="Cuéntame sobre tu proyecto, necesidad o propuesta..." [attr.aria-invalid]="submitted() && form.controls.message.invalid"></textarea>
+            @if (submitted() && form.controls.message.invalid) { <small class="error">Escribe al menos 10 caracteres.</small> }
+          </div>
+          <div class="form-actions">
+            <button type="submit">Enviar mensaje</button>
+            <span>Se abrirá tu aplicación de correo.</span>
+          </div>
+          @if (prepared()) {
+            <p class="form-note" role="status">El mensaje está preparado. Envíalo desde tu aplicación de correo. También puedes escribir a <a [href]="'mailto:' + email">{{ email }}</a>.</p>
+          }
+        </form>
+      </section>
+    </div>
+
+    <section class="why-card">
+      <span class="section-label">¿POR QUÉ CONVERSAR?</span>
+      <h2>Una conversación puede ser el inicio de una solución.</h2>
+      <p>Análisis funcional, desarrollo de software, automatización y coordinación tecnológica.</p>
+    </section>
+
+    <div class="contact-banner">
+      <div><h2>OsMaick Solutions</h2><p>Ideas que se convierten en soluciones.</p></div>
+      <button type="button" (click)="messageForm.scrollIntoView({ behavior: 'smooth', block: 'start' })">Hablemos</button>
+    </div>
+  </div>
+</section>

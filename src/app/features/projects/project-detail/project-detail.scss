@@ -1,0 +1,82 @@
+:host { display: block; color: #172554; }
+.detail-container { width: min(1240px, 90%); margin: 0 auto; }
+.detail-hero { background: linear-gradient(115deg, #172554, #243d6b); color: #fff; }
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  align-items: center;
+  gap: 60px;
+  min-height: 390px;
+  padding: 44px 0;
+  h1 { margin-top: 16px; font-size: clamp(40px, 4.2vw, 60px); }
+  h2 { margin-top: 6px; font-size: 21px; font-weight: 500; }
+  p { max-width: 480px; margin-top: 12px; color: #d7e4f5; font-size: 16px; }
+  app-project-visual { padding: 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); }
+}
+.breadcrumb, .badge, .section-label { font-size: 12px; font-weight: 700; }
+.breadcrumb { display: block; width: fit-content; color: #b8d6ec; }
+.badge { display: inline-block; margin-top: 14px; padding: 4px 14px; border-radius: 20px; background: rgba(255, 255, 255, .12); color: #8bddf0; }
+.gradient-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #3984d6, #8bddf0 65%, #e9a6d0);
+  color: #172554;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hero-layout .gradient-button { margin-top: 20px; }
+.description, .tools { padding: 64px 0; background: #eef2f8; }
+.description-layout { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 60px; }
+.section-label { color: #3984d6; }
+h2 { margin-top: 8px; font-size: 32px; }
+p { margin-top: 10px; color: #64748b; font-size: 15px; }
+.description-layout > div { max-width: 550px; }
+.information { padding: 26px; border-radius: 16px; background: #fff; }
+dl { margin: 14px 0 0; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e5eaf3; font-size: 14px; }
+dt { font-weight: 700; }
+dd { margin: 0; color: #64748b; }
+.approach { padding: 54px 0; background: #fff; }
+.approach-grid, .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.approach-grid article { padding: 22px; border-radius: 14px; background: #eef2f8; }
+.approach-grid span { color: #3984d6; font-size: 13px; font-weight: 700; }
+h3 { font-size: 19px; }
+.approach-grid h3 { display: inline; margin-left: 12px; }
+.tools-grid article { display: flex; align-items: center; gap: 14px; padding: 20px; border-radius: 14px; background: #fff; }
+.tools-grid article > span { padding: 10px; border-radius: 8px; background: #e5f1fb; color: #3984d6; font-size: 13px; font-weight: 700; }
+.tools-grid p { margin: 2px 0 0; font-size: 13px; }
+.contact-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 40px; padding: 24px 32px; border-radius: 16px; background: #172554; color: #fff; }
+.contact-banner h2 { margin: 0; font-size: 24px; }
+.contact-banner p { margin-top: 4px; color: #d7e4f5; }
+.back-link { display: inline-block; margin-top: 18px; color: #3984d6; font-weight: 600; }
+button:focus-visible, a:focus-visible { outline: 3px solid #3984d6; outline-offset: 4px; }
+.detail-footer {
+  padding: 18px 0;
+  background: #fff;
+  color: #64748b;
+  font-size: 13px;
+  .detail-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  strong { color: #172554; }
+}
+
+@media (max-width: 768px) {
+  .detail-container { width: auto; margin: 0 26px; }
+  .hero-layout, .description-layout, .approach-grid, .tools-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero-layout { padding: 32px 0; }
+  .hero-layout h1 { font-size: 36px; }
+  .hero-layout h2 { font-size: 18px; }
+  .hero-layout p, p { font-size: 14px; }
+  .description, .approach, .tools { padding: 32px 0; }
+  h2 { font-size: 24px; }
+  .information, .approach-grid article, .tools-grid article { padding: 16px; }
+  .contact-banner { flex-direction: column; align-items: start; padding: 20px; }
+}
+@media (max-width: 320px) {
+  .detail-container { margin: 0 16px; }
+}

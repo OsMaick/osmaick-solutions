@@ -1,0 +1,122 @@
+<section class="about-hero">
+  <div class="about-container">
+    <span class="about-eyebrow"><span class="desktop-title">CONOCE MI PERFIL</span><span class="mobile-title">SOBRE MÍ</span></span>
+    <h1>
+      <span class="desktop-title">Tecnología con visión <em>funcional y estratégica.</em></span>
+      <span class="mobile-title">Conoce quién está detrás de <em>OsMaick</em> Solutions.</span>
+    </h1>
+    <p><span class="desktop-title">Conecto las necesidades del negocio con soluciones tecnológicas que generan valor.</span><span class="mobile-title">Tecnología, análisis y desarrollo para convertir necesidades en soluciones funcionales.</span></p>
+    <a class="about-hero__button" routerLink="/contact">Conversemos</a>
+  </div>
+</section>
+
+<section class="profile">
+  <div class="about-container profile__layout">
+    <div class="profile__intro">
+      <span class="about-eyebrow"><span class="desktop-title">01 / PERFIL PROFESIONAL</span><span class="mobile-title">MI PERFIL</span></span>
+      <h2>
+        <span class="desktop-title">Más que desarrollar tecnología, busco resolver problemas.</span>
+        <span class="mobile-title">Más que código, soluciones.</span>
+      </h2>
+    </div>
+    <div class="profile__identity">
+      <svg class="profile__avatar" viewBox="0 0 72 72" aria-hidden="true">
+        <circle cx="36" cy="36" r="36" fill="#EAF3FF" />
+        <circle cx="36" cy="25" r="11" fill="#3984D6" />
+        <path d="M15 57c2-12 10-19 21-19s19 7 21 19" fill="#3984D6" />
+      </svg>
+      <strong>Michael Vera León</strong>
+      <span>Ingeniero en Sistemas Computacionales</span>
+      <span>Especialista Funcional Técnico</span>
+      <small>Análisis · Desarrollo · Tecnología</small>
+    </div>
+    <p class="profile__description"><span class="desktop-title">Soy Ingeniero en Sistemas Computacionales y Especialista Funcional Técnico, con experiencia en análisis de procesos, levantamiento de requerimientos, desarrollo de software y coordinación de equipos tecnológicos.</span><span class="mobile-title">Mi enfoque combina el entendimiento del negocio con el conocimiento tecnológico. Analizo necesidades, estructuro requisitos y coordino su transformación en soluciones.</span></p>
+    <aside class="profile__value">
+      <span class="about-eyebrow">MI PROPUESTA DE VALOR</span>
+      <h3>Negocio + Tecnología</h3>
+      <div class="profile__value-list"><span>Análisis funcional</span><span>Gestión de proyectos</span><span>Visión técnica</span><span>Mejora de procesos</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="experience">
+  <div class="about-container">
+    <span class="about-eyebrow"><span class="desktop-title">02 / EXPERIENCIA</span><span class="mobile-title">TRAYECTORIA</span></span>
+    <h2><span class="desktop-title">Mi trayectoria profesional</span><span class="mobile-title">Experiencia profesional</span></h2>
+    <p class="experience__intro"><span class="desktop-title">Experiencia en desarrollo, liderazgo y análisis funcional.</span><span class="mobile-title">Más de 6 años de experiencia en tecnología.</span></p>
+    <div class="timeline desktop-content">
+      @for (item of desktopExperience; track item.company) {
+        <article class="timeline__item">
+          <div class="timeline__card">
+            <span class="timeline__period">{{ item.period }}</span>
+            <h3>{{ item.company }}</h3>
+            @if (item.role) { <strong>{{ item.role }}</strong> }
+            <p>{{ item.detail }}</p>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="timeline mobile-content">
+      @for (item of experience; track item.company) {
+        <article class="timeline__item">
+          <div class="timeline__card">
+            <span class="timeline__period">{{ item.period }}</span>
+            <h3>{{ item.company }}</h3>
+            <strong>{{ item.role }}</strong>
+            <p>{{ item.detail }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="strengths">
+  <div class="about-container">
+    <span class="about-eyebrow"><span class="desktop-title">03 / ESPECIALIDADES</span><span class="mobile-title">LO QUE APORTO</span></span>
+    <h2><span class="desktop-title">Lo que puedo aportar</span><span class="mobile-title">Mis fortalezas</span></h2>
+    <div class="strengths__grid desktop-content">
+      @for (item of desktopStrengths; track item.title) {
+        <article class="strength-card">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+        </article>
+      }
+    </div>
+    <div class="strengths__grid mobile-content">
+      @for (item of strengths; track item.title; let index = $index) {
+        <article class="strength-card">
+          <span class="strength-card__number">0{{ index + 1 }}</span>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.detail }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="technologies">
+  <div class="about-container">
+    <span class="about-eyebrow"><span class="desktop-title">04 / TECNOLOGÍAS</span><span class="mobile-title">TECNOLOGÍAS</span></span>
+    <h2><span class="desktop-title">Herramientas que utilizo</span><span class="mobile-title">Mi ecosistema técnico</span></h2>
+    <div class="technologies__list desktop-content">
+      @for (technology of desktopTechnologies; track technology) { <span>{{ technology }}</span> }
+    </div>
+    <div class="technologies__list mobile-content">
+      @for (technology of technologies; track technology) {
+        <span>{{ technology }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="about-contact">
+  <div class="about-container">
+    <h2>¿Trabajamos juntos?</h2>
+    <p><span class="desktop-title">Convirtamos tus necesidades en soluciones.</span><span class="mobile-title">Hablemos de ideas y soluciones.</span></p>
+    <a routerLink="/contact"><span class="desktop-title">Hablemos →</span><span class="mobile-title">Contactar</span></a>
+  </div>
+</section>
+

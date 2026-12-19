@@ -1,0 +1,60 @@
+
+<header class="header">
+  <div class="header__container">
+
+    <!-- Logotipo para escritorio -->
+    <a routerLink="/" class="header__brand" aria-label="OsMaick Solutions - Inicio">
+      <span class="header__logo-mark" aria-hidden="true">
+        <img src="assets/images/logo-mark.svg" alt="" />
+        <span class="header__logo-initials">OS</span>
+      </span>
+
+      <span class="header__brand-text">
+        <strong>OsMaick</strong>
+        <small>Solutions</small>
+      </span>
+    </a>
+
+    <!-- Logotipo para dispositivos móviles -->
+    <a routerLink="/" class="header__mobile-brand" aria-label="OsMaick Solutions - Inicio">
+      <img src="assets/images/mobile-logo.svg" alt="OsMaick Solutions" />
+    </a>
+
+    <!-- Navegación principal -->
+    <nav class="header__nav" [class.header__nav--open]="menuOpen()" id="main-navigation" aria-label="Navegación principal">
+      <a routerLink="/" (click)="closeMenu()" routerLinkActive="header__link--active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Inicio
+      </a>
+
+      <a routerLink="/about" (click)="closeMenu()" routerLinkActive="header__link--active">
+        Sobre mí
+      </a>
+
+      <a routerLink="/services" (click)="closeMenu()" routerLinkActive="header__link--active">
+        Servicios
+      </a>
+
+      <a routerLink="/projects" (click)="closeMenu()" routerLinkActive="header__link--active">
+        Proyectos
+      </a>
+
+      <a class="header__mobile-contact" routerLink="/contact" (click)="closeMenu()" routerLinkActive="header__link--active">Contacto</a>
+    </nav>
+
+    <!-- Botón de contacto -->
+    <a routerLink="/contact" class="header__cta">
+      Hablemos <span>→</span>
+    </a>
+
+    <!-- Icono del menú móvil -->
+    <button type="button" class="header__menu-button" (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()" aria-controls="main-navigation"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
