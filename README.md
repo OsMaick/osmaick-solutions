@@ -33,6 +33,6 @@ Ejecuta `npm run build:pages` para generar la versión destinada a
 `https://osmaick.github.io/osmaick-solutions/`.
 
 La compilación usa rutas con `#` para que los enlaces internos funcionen al
-recargar la página en GitHub Pages. Publica el contenido de
-`dist/osmaick-web/browser/` en la rama `gh-pages`. La fuente de GitHub Pages
-debe ser esa rama y su carpeta raíz.
+recargar la página. Cada cambio enviado a `main` compila y publica el sitio
+automáticamente mediante GitHub Actions. La salida se genera en
+`dist/osmaick-web/browser/`. La fuente de Pages debe ser GitHub Actions.
