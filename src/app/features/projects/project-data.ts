@@ -1,0 +1,61 @@
+export type ProjectKind = 'stock' | 'api' | 'dashboard';
+
+export interface PortfolioProject {
+  id: string;
+  kind: ProjectKind;
+  title: string;
+  subtitle: string;
+  description: string;
+  technologies: string[];
+  information: { label: string; value: string }[];
+  features: string[];
+  repository: string;
+}
+
+export const portfolioProjects: readonly PortfolioProject[] = [
+  {
+    id: 'stockcontrol',
+    kind: 'stock',
+    title: 'StockControl',
+    subtitle: 'Gestión de inventario',
+    description: 'Aplicación web para organizar productos, consultar existencias y registrar entradas y salidas de inventario.',
+    technologies: ['PHP', 'Laravel', 'MySQL'],
+    information: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Backend', value: 'Laravel / PHP' },
+      { label: 'Base de datos', value: 'MySQL' },
+    ],
+    features: ['Catálogo con búsqueda y edición de productos.', 'Registro de movimientos con historial de entradas y salidas.', 'Indicadores de existencias y alertas de reposición.'],
+    repository: 'https://github.com/OsMaick/stock-control',
+  },
+  {
+    id: 'catalog-api',
+    kind: 'api',
+    title: 'Catalog API',
+    subtitle: 'Catálogo de productos y API REST',
+    description: 'Catálogo con una API REST para crear, consultar, editar y eliminar productos desde una interfaz adaptable.',
+    technologies: ['Python', 'FastAPI', 'PostgreSQL'],
+    information: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Backend', value: 'FastAPI / Python' },
+      { label: 'Base de datos', value: 'PostgreSQL / SQLite' },
+    ],
+    features: ['Operaciones de catálogo con validación de datos.', 'Listado paginado y filtros por categoría en la API.', 'Documentación interactiva de los servicios.'],
+    repository: 'https://github.com/OsMaick/api-rest-demo',
+  },
+  {
+    id: 'business-dashboard',
+    kind: 'dashboard',
+    title: 'Business Dashboard',
+    subtitle: 'Analítica comercial',
+    description: 'Panel interactivo para explorar ingresos, pedidos y distribución de ventas mediante gráficos y filtros.',
+    technologies: ['JavaScript', 'React', 'Node.js'],
+    information: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Interfaz', value: 'React / JavaScript' },
+      { label: 'Backend', value: 'Node.js' },
+    ],
+    features: ['Indicadores de ingresos, pedidos y ticket medio.', 'Gráficos por mes y distribución por categoría.', 'Filtros por periodo y categoría con datos de demostración.'],
+    repository: 'https://github.com/OsMaick/business-dashboard',
+  },
+];

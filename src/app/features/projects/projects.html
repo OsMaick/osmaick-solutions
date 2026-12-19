@@ -1,5 +1,5 @@
-@if (selectedProject() === 'stockcontrol') {
-  <app-project-detail />
+@if (selectedProject(); as project) {
+  <app-project-detail [project]="project" />
 } @else {
 <section class="projects-hero">
   <div class="projects-container hero-layout">
@@ -29,25 +29,36 @@
     </header>
 
     <article class="featured">
-      <app-project-visual kind="stock" />
+      <app-project-visual [kind]="featured.kind" [title]="featured.title" />
       <div class="featured-copy">
-        <span class="project-label">PROYECTO DESARROLLADO</span>
-        <h3>StockControl</h3>
-        <p>Sistema de gestión de inventario desarrollado con Laravel y MySQL.</p>
+        <span class="project-label">PROYECTO PROPIO</span>
+        <h3>{{ featured.title }}</h3>
+        <p>{{ featured.description }}</p>
         <strong>Tecnologías</strong>
-        <div class="tech-tags"><span>Laravel</span><span>MySQL</span><span>PHP</span></div>
-        <small>Proyecto propio de portafolio.</small>
-        <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: 'stockcontrol' }">Ver proyecto</a>
+        <div class="tech-tags">
+          @for (technology of featured.technologies; track technology) { <span>{{ technology }}</span> }
+        </div>
+        <div class="card-actions">
+          <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: featured.id }">Ver proyecto</a>
+          <a class="repository-link" [href]="featured.repository" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
       </div>
     </article>
 
     <div class="demo-grid">
-      @for (demo of demos; track demo.title) {
+      @for (project of projects; track project.id) {
         <article class="demo-card">
-          <app-project-visual [kind]="demo.visual" />
-          <span class="project-label" [class.pink-label]="$index === 1">{{ demo.label }}</span>
-          <h3>{{ demo.title }}</h3>
-          <p>{{ demo.detail }}</p>
+          <app-project-visual [kind]="project.kind" [title]="project.title" />
+          <span class="project-label" [class.pink-label]="$index === 1">PROYECTO PROPIO</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <div class="tech-tags">
+            @for (technology of project.technologies; track technology) { <span>{{ technology }}</span> }
+          </div>
+          <div class="card-actions">
+            <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: project.id }">Ver proyecto</a>
+            <a class="repository-link" [href]="project.repository" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </article>
       }
     </div>

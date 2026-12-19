@@ -80,3 +80,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #3984d6; outline-offs
 @media (max-width: 320px) {
   .detail-container { margin: 0 16px; }
 }
+
+.hero-actions { margin-top: 20px; }
+.hero-link { color: #d7e4f5; font-size: 14px; font-weight: 600; }
+.hero-layout .hero-actions .gradient-button { margin-top: 0; }
+.approach-grid article p { margin-top: 6px; }

@@ -1,31 +1,3 @@
-<div class="visual" [class.api]="kind() === 'api'" [class.dashboard]="kind() === 'dashboard'" aria-hidden="true">
-  @switch (kind()) {
-    @case ('stock') {
-      <div class="stock-window">
-        <div class="window-bar"><i></i><i></i><i></i><span>StockControl</span></div>
-        <div class="window-body">
-          <div class="sidebar"><b></b><i></i><i></i><i></i><i></i></div>
-          <div class="panel">
-            <strong>Panel de gestión</strong>
-            <div class="metrics"><div><small>Inventario</small><b>Control</b></div><div><small>Estado</small><b>Gestión</b></div></div>
-            <div class="chart">
-              <svg viewBox="0 0 200 55" preserveAspectRatio="none" fill="none"><path d="M2 47 35 25 65 37 100 13 130 25 159 7 198 20" stroke="#3984d6" stroke-width="2.4" /></svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    }
-    @case ('api') {
-      <div class="api-panel">
-        <div><strong>API REST</strong><span>GET /api/resources</span><span>POST /api/resources</span><span>PUT /api/resources/{{ '{id}' }}</span></div>
-        <div class="api-lines"><i></i><i></i><i></i></div>
-      </div>
-    }
-    @case ('dashboard') {
-      <div class="dashboard-panel">
-        <strong>BUSINESS DASHBOARD</strong>
-        <div><span>Datos</span><span>Análisis</span><span>KPIs</span></div>
-      </div>
-    }
-  }
+<div class="visual">
+  <img [src]="'assets/images/project-' + kind() + '.svg'" [alt]="'Vista ilustrativa de ' + title()" width="800" height="480">
 </div>

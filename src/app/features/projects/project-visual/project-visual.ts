@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ProjectKind } from '../project-data';
 
 @Component({
   selector: 'app-project-visual',
@@ -7,5 +8,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   styleUrl: './project-visual.scss',
 })
 export class ProjectVisual {
-  readonly kind = input.required<'stock' | 'api' | 'dashboard'>();
+  readonly kind = input.required<ProjectKind>();
+  readonly title = input.required<string>();
 }
