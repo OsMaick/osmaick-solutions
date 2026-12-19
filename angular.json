@@ -31,6 +31,15 @@
             ]
           },
           "configurations": {
+            "pages": {
+              "baseHref": "/osmaick-solutions/",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/deployment.ts",
+                  "with": "src/app/deployment.pages.ts"
+                }
+              ]
+            },
             "production": {
               "optimization": {
                 "scripts": true,

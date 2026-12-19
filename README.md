@@ -26,3 +26,13 @@ Para publicar el sitio, sirve esa carpeta con un alojamiento de sitios estático
 El formulario valida los datos y abre un mensaje preparado en la aplicación de correo del visitante. No hay un servicio de envío automático configurado.
 
 Las tipografías Inter y Poppins se solicitan desde Google Fonts al visitar el sitio. Si no están disponibles, se usan las tipografías de respaldo del navegador.
+
+## GitHub Pages
+
+Ejecuta `npm run build:pages` para generar la versión destinada a
+`https://osmaick.github.io/osmaick-solutions/`.
+
+La compilación usa rutas con `#` para que los enlaces internos funcionen al
+recargar la página en GitHub Pages. Publica el contenido de
+`dist/osmaick-web/browser/` en la rama `gh-pages`. La fuente de GitHub Pages
+debe ser esa rama y su carpeta raíz.
