@@ -5,9 +5,8 @@
   <div class="projects-container hero-layout">
     <div class="hero-copy">
       <span class="hero-label">PORTAFOLIO</span>
-      <h1><span class="desktop-title">Ideas convertidas <em>en proyectos.</em></span><span class="mobile-title">Proyectos <em>que construyen</em> soluciones.</span></h1>
-      <p class="desktop-title">Una muestra de soluciones, aprendizaje y desarrollo aplicados a desafíos tecnológicos y de negocio.</p>
-      <p class="mobile-title">Ideas aplicadas a productos y experiencias digitales con enfoque funcional.</p>
+      <h1>Ideas convertidas <em>en proyectos.</em></h1>
+      <p>Una muestra de soluciones, aprendizaje y desarrollo aplicados a desafíos tecnológicos y de negocio.</p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="hero-chart">
@@ -21,11 +20,9 @@
 <section class="portfolio">
   <div class="projects-container">
     <header class="portfolio-intro">
-      <span class="section-label desktop-title">TRABAJO Y EXPERIMENTACIÓN</span>
-      <span class="section-label mobile-title">TRABAJO Y DEMOSTRACIONES</span>
+      <span class="section-label">TRABAJO Y EXPERIMENTACIÓN</span>
       <h2>Proyectos destacados</h2>
-      <p class="desktop-title">Cada proyecto representa una oportunidad para resolver problemas mediante tecnología.</p>
-      <p class="mobile-title">Una muestra de desarrollo y exploración tecnológica.</p>
+      <p>Cada proyecto representa una oportunidad para resolver problemas mediante tecnología.</p>
     </header>
 
     <article class="featured">
@@ -34,14 +31,14 @@
         <span class="project-label">PROYECTO PROPIO</span>
         <h3>{{ featured.title }}</h3>
         <p>{{ featured.description }}</p>
-        <strong>Tecnologías</strong>
+        <strong class="tech-label">Tecnologías</strong>
         <div class="tech-tags">
           @for (technology of featured.technologies; track technology) { <span>{{ technology }}</span> }
         </div>
         <div class="card-actions">
-          <a class="demo-link" [href]="featured.demo" target="_blank" rel="noopener noreferrer">Probar demo ↗</a>
+          <a class="demo-link" [href]="featured.demo" target="_blank" rel="noopener noreferrer">Probar demo&#160;↗</a>
           <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: featured.id }">Ver proyecto</a>
-          <a class="repository-link" [href]="featured.repository" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="repository-link" [href]="featured.repository" target="_blank" rel="noopener noreferrer">GitHub&#160;↗</a>
         </div>
       </div>
     </article>
@@ -50,16 +47,17 @@
       @for (project of projects; track project.id) {
         <article class="demo-card">
           <app-project-visual [kind]="project.kind" [title]="project.title" />
-          <span class="project-label" [class.pink-label]="$index === 1">PROYECTO PROPIO</span>
+          <span class="project-label">PROYECTO PROPIO</span>
           <h3>{{ project.title }}</h3>
           <p>{{ project.description }}</p>
+          <strong class="tech-label">Tecnologías</strong>
           <div class="tech-tags">
             @for (technology of project.technologies; track technology) { <span>{{ technology }}</span> }
           </div>
           <div class="card-actions">
-            <a class="demo-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">Probar demo ↗</a>
+            <a class="demo-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">Probar demo&#160;↗</a>
             <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: project.id }">Ver proyecto</a>
-            <a class="repository-link" [href]="project.repository" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="repository-link" [href]="project.repository" target="_blank" rel="noopener noreferrer">GitHub&#160;↗</a>
           </div>
         </article>
       }
@@ -74,5 +72,4 @@
     </div>
   </div>
 </section>
-
 }

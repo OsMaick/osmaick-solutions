@@ -89,9 +89,28 @@
     }
   }
 
-  &__title-mobile,
   &__focus {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+
+    span {
+      color: #8BDCF0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    p {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
   }
 
   &__description {
@@ -373,14 +392,14 @@
   line-height: 1.7;
 }
 
-.specialties__title-mobile,
-.specialty-card small,
-.hero__eyebrow-mobile,
-.process__title-mobile,
-.projects__title-mobile,
-.cta__title-mobile,
-.project-card__technology {
-  display: none;
+.specialty-card small {
+  display: block;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #3984D6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .specialties__grid {
@@ -390,6 +409,8 @@
 }
 
 .specialty-card {
+  display: flex;
+  flex-direction: column;
   padding: 32px 25px;
   background: #FFFFFF;
   border: 1px solid #E5EAF3;
@@ -698,6 +719,8 @@
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: #FFFFFF;
   border: 1px solid #E5EAF3;
@@ -833,6 +856,9 @@
 .project-card__chart i:nth-child(5) { height: 100%; }
 
 .project-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 28px 25px 30px;
 }
 
@@ -858,6 +884,16 @@
   color: #64748B;
   font-size: 14px;
   line-height: 1.7;
+}
+
+.project-card__technology {
+  display: block;
+  margin-top: auto;
+  margin-bottom: 14px;
+  color: #3984D6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .project-card__content a {
@@ -1146,9 +1182,7 @@
   }
 
   .hero::after,
-  .hero__visual,
-  .hero__title-desktop,
-  .specialties__title-desktop {
+  .hero__visual {
     display: none;
   }
 
@@ -1174,30 +1208,15 @@
     max-width: 100%;
   }
 
-  .hero__title-mobile {
-    display: inline;
-  }
-
   .hero__eyebrow {
     display: inline-block;
     margin-bottom: 30px;
-    padding: 6px 9px;
+    padding: 6px 12px;
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.12);
     font-size: 10px;
-    letter-spacing: 0;
-    color: transparent;
-    position: relative;
-  }
-
-  .hero__eyebrow-desktop {
-    display: none;
-  }
-
-  .hero__eyebrow-mobile {
-    display: inline;
+    letter-spacing: 1px;
     color: #8BDCF0;
-    white-space: nowrap;
   }
 
   .hero__description {
@@ -1248,81 +1267,13 @@
     color: #FFFFFF;
     font-size: 14px;
   }
-
-  .specialties__title-mobile {
-    display: inline;
-  }
 }
 
 @media (max-width: 600px) {
-  :host {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero { order: 0; }
-  .specialties { order: 1; }
-  .projects { order: 2; }
-  .process { order: 3; }
-  .cta { order: 4; }
-  .footer { order: 5; }
-
   .specialties__heading,
   .projects__heading,
   .process__heading {
     text-align: left;
-  }
-
-  .process__title-desktop,
-  .projects__title-desktop,
-  .cta__title-desktop,
-  .projects__heading p,
-  .process__heading p,
-  .cta__eyebrow,
-  .project-card__category {
-    display: none;
-  }
-
-  .process__title-mobile,
-  .projects__title-mobile,
-  .cta__title-mobile,
-  .project-card__technology {
-    display: inline;
-  }
-
-  .project-card__visual--stock {
-    position: relative;
-    height: auto;
-    padding: 14px 14px 0;
-    background: #FFFFFF;
-  }
-
-  .project-card__visual--stock > span {
-    position: absolute;
-    top: 22px;
-    left: 26px;
-    color: #8BDCF0;
-    font-size: 9px;
-    letter-spacing: 0.5px;
-  }
-
-  .project-card__visual--stock .project-card__mockup {
-    height: 155px;
-    padding: 26px 10px 10px;
-    background: #172554;
-  }
-
-  .project-card__technology {
-    display: block;
-    margin-bottom: 12px;
-    color: #3984D6;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .specialty-card:nth-child(4),
-  .project-card:nth-child(n + 2) {
-    display: none;
   }
 
   .specialty-card {
@@ -1355,6 +1306,7 @@
   .specialty-card small {
     display: block;
     margin-top: 10px;
+    padding-top: 0;
     color: #3984D6;
     font-size: 10px;
     font-weight: 700;

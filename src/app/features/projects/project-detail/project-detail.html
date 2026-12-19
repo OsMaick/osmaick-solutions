@@ -7,9 +7,9 @@
       <h2>{{ project().subtitle }}</h2>
       <p>{{ project().description }}</p>
       <div class="hero-actions">
-        <a class="gradient-button" [href]="project().demo" target="_blank" rel="noopener noreferrer">Probar demo ↗</a>
-        <a class="hero-link" [href]="project().repository" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>
-        <a class="hero-link" href="#project-features" (click)="features.scrollIntoView({ behavior: 'smooth' }); $event.preventDefault()">Ver funcionalidades ↓</a>
+        <a class="gradient-button" [href]="project().demo" target="_blank" rel="noopener noreferrer">Probar demo&#160;↗</a>
+        <a class="hero-link" [href]="project().repository" target="_blank" rel="noopener noreferrer">Ver código en GitHub&#160;↗</a>
+        <a class="hero-link" href="#project-features" (click)="scrollToFeatures($event, features)">Ver funcionalidades&#160;↓</a>
       </div>
     </div>
     <app-project-visual [kind]="project().kind" [title]="project().title" />
@@ -39,7 +39,7 @@
     <span class="section-label">02 / FUNCIONALIDADES</span>
     <h2>Qué puedes explorar</h2>
     <div class="approach-grid">
-      @for (feature of project().features; track feature) {
+      @for (feature of project().features; track $index) {
         <article><span>0{{ $index + 1 }}</span><p>{{ feature }}</p></article>
       }
     </div>
@@ -51,7 +51,7 @@
     <span class="section-label">03 / TECNOLOGÍAS</span>
     <h2>Herramientas utilizadas</h2>
     <div class="tools-grid">
-      @for (tool of project().technologies; track tool) {
+      @for (tool of project().technologies; track $index) {
         <article><span>{{ tool }}</span></article>
       }
     </div>
