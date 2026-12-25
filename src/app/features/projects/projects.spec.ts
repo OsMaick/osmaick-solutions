@@ -13,15 +13,20 @@ describe('Projects', () => {
     }).compileComponents();
   });
 
-  it('shows each project with an illustration and repository link', async () => {
+  it('shows every project with its illustration and only the available links', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/projects', Projects);
     const page = harness.routeNativeElement!;
-    expect(page.querySelectorAll('app-project-visual img').length).toBe(3);
+    expect(page.querySelectorAll('app-project-visual img').length).toBe(portfolioProjects.length);
+
     for (const project of portfolioProjects) {
       expect(page.textContent).toContain(project.title);
-      expect(page.querySelector('a[href="' + project.repository + '"]')).toBeTruthy();
-      expect(page.querySelector('a[href="' + project.demo + '"]')).toBeTruthy();
+      if (project.repository) {
+        expect(page.querySelector('a[href="' + project.repository + '"]')).toBeTruthy();
+      }
+      if (project.demo) {
+        expect(page.querySelector('a[href="' + project.demo + '"]')).toBeTruthy();
+      }
     }
   });
 
@@ -32,8 +37,12 @@ describe('Projects', () => {
       harness.detectChanges();
       const page = harness.routeNativeElement!;
       expect(page.querySelector('app-project-detail h1')?.textContent?.trim()).toBe(project.title);
-      expect(page.querySelector('app-project-detail a[href="' + project.repository + '"]')).toBeTruthy();
-      expect(page.querySelector('app-project-detail a[href="' + project.demo + '"]')).toBeTruthy();
+      if (project.repository) {
+        expect(page.querySelector('app-project-detail a[href="' + project.repository + '"]')).toBeTruthy();
+      }
+      if (project.demo) {
+        expect(page.querySelector('app-project-detail a[href="' + project.demo + '"]')).toBeTruthy();
+      }
     }
   });
 });
