@@ -27,6 +27,12 @@ jobs:
           cache: npm
       - name: Instalar dependencias
         run: npm ci
+      - name: Preparar navegador para capturas
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Capturar las interfaces reales de los proyectos
+        run: node scripts/capture-project-screenshots.mjs
       - name: Compilar Angular
         run: npm run build:pages
       - name: Preparar archivos de Pages
