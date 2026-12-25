@@ -1,4 +1,4 @@
-export type ProjectKind = 'stock' | 'api' | 'dashboard';
+export type ProjectKind = 'stock' | 'api' | 'dashboard' | 'retail';
 
 export interface PortfolioProject {
   id: string;
@@ -11,6 +11,7 @@ export interface PortfolioProject {
   features: string[];
   repository: string;
   demo: string;
+  demoLabel?: string;
 }
 
 export const portfolioProjects: readonly PortfolioProject[] = [
@@ -60,6 +61,30 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     features: ['Indicadores de ingresos, pedidos y ticket medio.', 'Gráficos por mes y distribución por categoría.', 'Filtros por periodo y categoría con datos de demostración.'],
     repository: 'https://github.com/OsMaick/business-dashboard',
-    demo: 'https://osmaick.github.io/business-dashboard/',
+    demo: 'https://github.com/OsMaick/business-dashboard',
+  },
+  {
+    id: 'retail-pricing-promotions',
+    kind: 'retail',
+    title: 'Retail Pricing & Promotions Platform',
+    subtitle: 'Gestión comercial de precios y promociones',
+    description: 'Plataforma web para administrar productos, precios y promociones comerciales, con acceso seguro mediante sesiones, roles y permisos.',
+    technologies: ['Python', 'Flask', 'Next.js', 'React', 'MySQL'],
+    information: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Backend', value: 'Flask / Python' },
+      { label: 'Frontend', value: 'Next.js / React' },
+      { label: 'Base de datos', value: 'MySQL' },
+      { label: 'Despliegue', value: 'Render' },
+    ],
+    features: [
+      'Administración de productos y consulta de información comercial.',
+      'Gestión de precios finales y promociones.',
+      'Control de acceso mediante autenticación, roles y permisos.',
+      'Gestión de tiendas y operaciones comerciales.',
+    ],
+    repository: '',
+    demo: 'https://supermercado-frontend-l87o.onrender.com',
+    demoLabel: 'Abrir aplicación',
   },
 ];
