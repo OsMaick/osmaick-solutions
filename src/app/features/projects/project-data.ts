@@ -61,7 +61,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     features: ['Indicadores de ingresos, pedidos y ticket medio.', 'Gráficos por mes y distribución por categoría.', 'Filtros por periodo y categoría con datos de demostración.'],
     repository: 'https://github.com/OsMaick/business-dashboard',
-    demo: 'https://github.com/OsMaick/business-dashboard',
+    demo: 'https://osmaick.github.io/business-dashboard/',
   },
   {
     id: 'retail-pricing-promotions',
