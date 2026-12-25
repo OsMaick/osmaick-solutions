@@ -108,6 +108,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'La demo guarda los cambios en el navegador y no se conecta a la API Laravel ni a SQL Server.',
     ],
     repository: 'https://github.com/OsMaick/Prueba_hitts_Torres',
-    demo: '',
+    demo: 'https://osmaick.github.io/Prueba_hitts_Torres/',
+    demoLabel: 'Probar demo interactiva',
   },
 ];
