@@ -25,7 +25,9 @@ describe('Projects', () => {
         expect(page.querySelector('a[href="' + project.repository + '"]')).toBeTruthy();
       }
       if (project.demo) {
-        expect(page.querySelector('a[href="' + project.demo + '"]')).toBeTruthy();
+        const demoLink = page.querySelector('a[href="' + project.demo + '"]');
+        expect(demoLink).toBeTruthy();
+        expect(demoLink?.textContent?.trim()).toBe('Ver demostración ↗');
       }
     }
   });
@@ -41,7 +43,9 @@ describe('Projects', () => {
         expect(page.querySelector('app-project-detail a[href="' + project.repository + '"]')).toBeTruthy();
       }
       if (project.demo) {
-        expect(page.querySelector('app-project-detail a[href="' + project.demo + '"]')).toBeTruthy();
+        const demoLink = page.querySelector('app-project-detail a[href="' + project.demo + '"]');
+        expect(demoLink).toBeTruthy();
+        expect(demoLink?.textContent?.trim()).toBe('Ver demostración ↗');
       }
     }
   });
