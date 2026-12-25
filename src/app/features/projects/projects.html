@@ -37,7 +37,7 @@
         </div>
         <div class="card-actions">
           @if (featured.demo) {
-            <a class="demo-link" [href]="featured.demo" target="_blank" rel="noopener noreferrer">{{ featured.demoLabel || 'Probar demo' }}&#160;↗</a>
+            <a class="demo-link" [href]="featured.demo" target="_blank" rel="noopener noreferrer">Ver demostración&#160;↗</a>
           }
           <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: featured.id }">Ver proyecto</a>
           @if (featured.repository) {
@@ -60,7 +60,7 @@
           </div>
           <div class="card-actions">
             @if (project.demo) {
-              <a class="demo-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">{{ project.demoLabel || 'Probar demo' }}&#160;↗</a>
+              <a class="demo-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">Ver demostración&#160;↗</a>
             }
             <a class="project-link" routerLink="/projects" [queryParams]="{ proyecto: project.id }">Ver proyecto</a>
             @if (project.repository) {
