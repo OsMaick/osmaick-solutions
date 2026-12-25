@@ -105,7 +105,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       'Creación, edición y eliminación de registros en la demostración.',
       'La demo guarda los cambios en el navegador y no se conecta a la API Laravel ni a SQL Server.',
     ],
-    repository: 'https://github.com/OsMaick/Prueba_hitts_Torres',
-    demo: 'https://osmaick.github.io/Prueba_hitts_Torres/',
+    repository: 'https://github.com/OsMaick/user-access-management-portal',
+    demo: 'https://osmaick.github.io/user-access-management-portal/',
   },
 ];
