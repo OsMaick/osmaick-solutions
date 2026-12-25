@@ -1,4 +1,4 @@
-export type ProjectKind = 'stock' | 'api' | 'dashboard' | 'retail';
+export type ProjectKind = 'stock' | 'api' | 'dashboard' | 'retail' | 'users';
 
 export interface PortfolioProject {
   id: string;
@@ -86,5 +86,28 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     repository: '',
     demo: 'https://supermercado-frontend-l87o.onrender.com',
     demoLabel: 'Abrir aplicación',
+  },
+  {
+    id: 'user-access-management',
+    kind: 'users',
+    title: 'User & Access Management Portal',
+    subtitle: 'Administración de usuarios, departamentos y cargos',
+    description: 'Aplicación web para consultar y gestionar el directorio de usuarios, organizar departamentos y administrar cargos mediante una interfaz adaptable.',
+    technologies: ['Angular 20', 'Angular Material', 'Laravel 12', 'PHP 8.2+', 'SQL Server'],
+    information: [
+      { label: 'Tipo', value: 'Proyecto propio' },
+      { label: 'Frontend', value: 'Angular 20 / Angular Material' },
+      { label: 'Backend', value: 'Laravel 12 / PHP 8.2+' },
+      { label: 'Base de datos', value: 'SQL Server' },
+      { label: 'Demo', value: 'Versión estática con datos ficticios locales' },
+    ],
+    features: [
+      'Consulta y administración de usuarios, departamentos y cargos.',
+      'Búsqueda, filtros y paginación del directorio.',
+      'Creación, edición y eliminación de registros en la demostración.',
+      'La demo guarda los cambios en el navegador y no se conecta a la API Laravel ni a SQL Server.',
+    ],
+    repository: 'https://github.com/OsMaick/Prueba_hitts_Torres',
+    demo: '',
   },
 ];
