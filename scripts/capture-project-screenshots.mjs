@@ -6,7 +6,7 @@ const captures = [
   { kind: 'stock', url: 'https://osmaick.github.io/stock-control/' },
   { kind: 'api', url: 'https://osmaick.github.io/api-rest-demo/' },
   { kind: 'dashboard', url: 'https://osmaick.github.io/business-dashboard/' },
-  { kind: 'retail', url: 'https://supermercado-frontend-l87o.onrender.com/' },
+  { kind: 'retail', url: 'https://supermercado-frontend-l87o.onrender.com/?portfolio_capture=welcome-redesign-20261225' },
   { kind: 'users', url: 'https://osmaick.github.io/Prueba_hitts_Torres/' },
 ];
 
