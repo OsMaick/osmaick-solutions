@@ -17,8 +17,8 @@ const browser = await chromium.launch({ headless: true });
 try {
   for (const capture of captures) {
     const page = await browser.newPage({
-      viewport: { width: 1440, height: 900 },
-      deviceScaleFactor: 1.5,
+      viewport: { width: 1600, height: 1000 },
+      deviceScaleFactor: 2,
       colorScheme: 'light',
     });
 
@@ -33,8 +33,16 @@ try {
       }
 
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
-      await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(1800);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(
+          Array.from(document.images, (image) => image.decode().catch(() => {})),
+        );
+      });
+      await page.addStyleTag({
+        content: `*, *::before, *::after { caret-color: transparent !important; }`,
+      });
+      await page.waitForTimeout(1200);
 
       const bodyText = await page.locator('body').innerText().catch(() => '');
       if (bodyText.trim().length < 20) {
