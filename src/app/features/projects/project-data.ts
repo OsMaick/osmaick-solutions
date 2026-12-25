@@ -11,7 +11,6 @@ export interface PortfolioProject {
   features: string[];
   repository: string;
   demo: string;
-  demoLabel?: string;
 }
 
 export const portfolioProjects: readonly PortfolioProject[] = [
@@ -85,7 +84,6 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     repository: '',
     demo: 'https://supermercado-frontend-l87o.onrender.com',
-    demoLabel: 'Abrir aplicación',
   },
   {
     id: 'user-access-management',
@@ -109,6 +107,5 @@ export const portfolioProjects: readonly PortfolioProject[] = [
     ],
     repository: 'https://github.com/OsMaick/Prueba_hitts_Torres',
     demo: 'https://osmaick.github.io/Prueba_hitts_Torres/',
-    demoLabel: 'Probar demo interactiva',
   },
 ];
