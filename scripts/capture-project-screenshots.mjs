@@ -23,20 +23,30 @@ try {
     });
 
     try {
-      const response = await page.goto(capture.url, {
-        waitUntil: 'domcontentloaded',
-        timeout: 90000,
-      });
+      let response;
+      for (let attempt = 1; attempt <= 6; attempt += 1) {
+        response = await page.goto(capture.url, {
+          waitUntil: 'domcontentloaded',
+          timeout: 90000,
+        });
+
+        if (response && response.status() < 500) break;
+        if (attempt < 6) {
+          const delayMs = attempt * 5000;
+          console.warn(`HTTP ${response?.status() ?? 'sin respuesta'} en ${capture.kind}; reintento ${attempt + 1}/6 en ${delayMs / 1000}s.`);
+          await page.waitForTimeout(delayMs);
+        }
+      }
 
       if (!response || response.status() >= 400) {
-        throw new Error(`HTTP ${response?.status() ?? 'sin respuesta'} al abrir ${capture.url}`);
+        throw new Error(`HTTP ${response?.status() ?? 'sin respuesta'} al abrir ${capture.url} después de los reintentos.`);
       }
 
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
       await page.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all(
-          Array.from(document.images, (image) => image.decode().catch(() => {})),
+          Array.from(document.images, (image) => image.decode().catch(() => {}),
         );
       });
       await page.addStyleTag({
