@@ -46,7 +46,7 @@ try {
       await page.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all(
-          Array.from(document.images, (image) => image.decode().catch(() => {}),
+          Array.from(document.images, (image) => image.decode().catch(() => {})),
         );
       });
       await page.addStyleTag({
